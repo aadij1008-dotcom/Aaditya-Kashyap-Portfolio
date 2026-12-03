@@ -19,6 +19,19 @@ type TranslateWindow = Window & {
 
 export default function LanguageToggle() {
   const [isGerman, setIsGerman] = useState(false);
+  const [portalHost, setPortalHost] = useState<HTMLElement | null>(null);
+
+  useEffect(() => {
+    // Mount outside the React page tree and body so transformed page wrappers
+    // (including Google Translate's injected wrappers) cannot scroll the controls.
+    const host = document.createElement('div');
+    host.id = 'portfolio-fixed-controls-root';
+    host.style.cssText = 'position:fixed!important;inset:0!important;z-index:2147483647!important;pointer-events:none!important;transform:none!important;';
+    document.documentElement.appendChild(host);
+    setPortalHost(host);
+
+    return () => host.remove();
+  }, []);
 
   useEffect(() => {
     const storedLanguage = window.localStorage.getItem(LANGUAGE_KEY);
@@ -56,16 +69,21 @@ export default function LanguageToggle() {
     window.location.reload();
   };
 
-  // Render directly under body so page layout or Google Translate wrappers cannot
-  // turn the fixed-position controls into scrollable/relatively positioned content.
+  if (!portalHost) return null;
+
   return createPortal(
     <div
-      className="fixed top-20 right-4 z-40 flex flex-col items-end gap-2 sm:right-6"
       style={{
         position: 'fixed',
         top: 'max(5rem, env(safe-area-inset-top))',
         right: 'max(1rem, env(safe-area-inset-right))',
-        zIndex: 9999,
+        zIndex: 2147483647,
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'flex-end',
+        gap: '0.5rem',
+        pointerEvents: 'auto',
+        transform: 'none',
       }}
     >
       <div id="google_translate_element" className="sr-only" aria-hidden="true" />
@@ -87,6 +105,6 @@ export default function LanguageToggle() {
         Lebenslauf auf Deutsch
       </a>
     </div>,
-    document.body,
+    portalHost,
   );
 }
