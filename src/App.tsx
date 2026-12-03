@@ -10,6 +10,7 @@ import ValuePropositionSection from './components/ValuePropositionSection';
 import ContactSection from './components/ContactSection';
 import Footer from './components/Footer';
 import ResumeModal from './components/ResumeModal';
+import LanguageToggle from './components/LanguageToggle';
 
 export default function App() {
   const [resumeOpen, setResumeOpen] = useState(false);
@@ -23,6 +24,7 @@ export default function App() {
         Skip to main content
       </a>
 
+      <LanguageToggle />
       <Navbar onOpenResume={() => setResumeOpen(true)} />
 
       <main id="main-content">
