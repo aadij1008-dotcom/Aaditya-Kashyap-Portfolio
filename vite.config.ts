@@ -6,9 +6,9 @@ import {defineConfig} from 'vite';
 
 export default defineConfig(() => {
   return {
-    // GitHub Pages serves this project beneath /Aaditya-Kashyap-Portfolio/.
-    // An explicit base keeps built JS/CSS/assets resolving from that subpath.
-    base: '/Aaditya-Kashyap-Portfolio/',
+    // Use relative asset URLs so the built app works from GitHub Pages' project subpath.
+    // This also avoids hard-coding the repository name into the generated bundle paths.
+    base: './',
     plugins: [
       react(),
       tailwindcss(),
